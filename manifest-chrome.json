@@ -33,10 +33,14 @@
       "matches": ["https://github.com/*"],
       "js": ["scripts/authorize.js"]
     },
-    {
-      "matches": ["https://practice.geeksforgeeks.org/*"],
-      "js": ["scripts/gfg.js"]
-    }
+   {
+  "matches": [
+    "https://practice.geeksforgeeks.org/*",
+    "https://www.geeksforgeeks.org/problems/*"
+  ],
+  "js": ["scripts/gfg.js"],
+  "run_at": "document_idle"
+}
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
