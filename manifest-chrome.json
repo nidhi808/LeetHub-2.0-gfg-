@@ -1,14 +1,15 @@
+
 {
   "manifest_version": 3,
   "name": "LeetHub v2",
-  "description": "Automatically integrate your Leetcode & GeeksforGeeks submissions to GitHub",
+  "description": "Automatically integrate your LeetCode and GeeksforGeeks submissions to GitHub",
   "homepage_url": "https://github.com/arunbhardwaj/LeetHub-2.0",
   "version": "__LH_VERSION__",
   "author": "Arun Bhardwaj",
   "action": {
     "default_icon": "assets/thumbnail.png",
     "default_popup": "popup.html",
-    "default_title": "Upload your LeetCode solutions to GitHub"
+    "default_title": "Upload your LeetCode and GFG solutions to GitHub"
   },
   "icons": {
     "16": "assets/thumbnail.png",
@@ -25,22 +26,32 @@
   ],
   "content_scripts": [
     {
-      "matches": ["https://leetcode.com/*"],
-      "js": ["scripts/leetcode.js"],
+      "matches": [
+        "https://leetcode.com/*"
+      ],
+      "js": [
+        "scripts/leetcode.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://github.com/*"],
-      "js": ["scripts/authorize.js"]
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "scripts/authorize.js"
+      ]
     },
-   {
-  "matches": [
-    "https://practice.geeksforgeeks.org/*",
-    "https://www.geeksforgeeks.org/problems/*"
-  ],
-  "js": ["scripts/gfg.js"],
-  "run_at": "document_idle"
-}
+    {
+      "matches": [
+        "https://www.geeksforgeeks.org/problems/*",
+        "https://practice.geeksforgeeks.org/*"
+      ],
+      "js": [
+        "scripts/gfg.js"
+      ],
+      "run_at": "document_idle"
+    }
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
